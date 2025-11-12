@@ -1,0 +1,63 @@
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Profile</title><link rel="stylesheet" href="/public/css/style.css"></head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>Profile</h2>
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="width:220px" class="profile-card">
+          <img id="profilePhoto" src="/public/uploads/default-avatar.png" alt="photo">
+          <strong id="profileName">User</strong>
+          <div class="nav-links">
+            <a class="btn" href="/logout">Logout</a>
+            <a class="btn" href="/">Home</a>
+          </div>
+        </div>
+
+        <div style="flex:1">
+          <form id="profileForm" action="/upload_profile" method="post" enctype="multipart/form-data">
+            <div>
+              <label>Photo (upload or open camera)</label><br>
+              <input accept="image/*" capture="environment" type="file" id="photoFile" name="photo">
+            </div>
+
+            <div style="margin-top:8px">
+              <button type="button" id="openCamera" class="btn">Open Camera</button>
+              <button type="button" id="capturePhoto" class="btn" style="display:none">Capture</button>
+              <button type="button" id="closeCamera" class="btn" style="display:none">Close Camera</button>
+            </div>
+
+            <div id="cameraArea" style="margin-top:8px;display:none">
+              <video id="video" autoplay playsinline style="max-width:300px;border:1px solid #ddd;border-radius:8px"></video>
+              <canvas id="canvas" style="display:none"></canvas>
+            </div>
+
+            <div style="margin-top:8px">
+              <label>Name</label>
+              <input class="input" name="name" id="nameField" required>
+            </div>
+            <div>
+              <label>DOB</label>
+              <input class="input" type="date" name="dob" id="dobField">
+            </div>
+            <div>
+              <label>Mobile</label>
+              <input class="input" name="mobile" id="mobileField">
+            </div>
+            <div>
+              <label>Address</label>
+              <textarea name="address" class="input" rows="3" id="addressField"></textarea>
+            </div>
+
+            <div style="margin-top:10px"><button class="btn" type="submit">Save details</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="/public/js/profile.js"></script>
+</body>
+</html>

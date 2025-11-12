@@ -1,0 +1,34 @@
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Sign up - Member</title><link rel="stylesheet" href="/public/css/style.css"></head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>Department Member Sign Up</h2>
+      <form class="validate-signup" action="/register_member" method="post">
+        <div>
+          <label>Name</label>
+          <input class="input" name="name" required>
+        </div>
+        <div>
+          <label>Email</label>
+          <input class="input" type="email" name="email" required>
+        </div>
+        <div>
+          <label>Mobile number</label>
+          <input class="input" name="mobile" required>
+        </div>
+        <div>
+          <label>Password</label>
+          <input class="input" type="password" name="password" required>
+        </div>
+        <div style="margin-top:10px">
+          <button class="btn" type="submit">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+<script src="/public/js/main.js"></script>
+</body>
+</html>

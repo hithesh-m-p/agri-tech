@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Farmer Dashboard</title><link rel="stylesheet" href="/public/css/style.css"></head>
+<body>
+  <header class="header">
+    <div class="logo"><div class="floating-welcome">WELCOME TO AGRI TECH</div></div>
+    <div class="actions"><a class="btn" href="/profile">Profile</a><a class="btn" href="/logout">Logout</a></div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <aside class="sidebar card">
+        <div class="profile-card">
+          <img id="sidePhoto" src="/public/uploads/default-avatar.png">
+          <strong id="sideName">You</strong>
+          <div class="nav-links">
+            <a href="#create" class="btn">Create Crop</a>
+            <a href="#records" class="btn">My Records</a>
+            <a href="/profile" class="btn">Messages</a>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <div id="create" class="card">
+          <h3>Create new crop record</h3>
+          <form id="createRecordForm" action="/save_record" method="post" enctype="multipart/form-data">
+            <div>
+              <label>Crop name</label>
+              <input class="input" name="crop_name" required>
+            </div>
+            <div class="form-row">
+              <div style="flex:1"><label>Days completed</label><input class="input" type="number" name="days_completed" value="0"></div>
+              <div style="flex:1"><label>Soil type</label><input class="input" name="soil_type"></div>
+            </div>
+            <div class="form-row">
+              <div style="flex:1"><label>Temperature (°C)</label><input class="input" name="temperature" step="0.01"></div>
+              <div style="flex:1"><label>Moisture (%)</label><input class="input" name="moisture" step="0.01"></div>
+            </div>
+            <div class="form-row">
+              <div style="flex:1"><label>NPK</label><input class="input" name="npk"></div>
+              <div style="flex:1"><label>Humidity (%)</label><input class="input" name="humidity" step="0.01"></div>
+            </div>
+            <div><label>Upload plant photo</label><input accept="image/*" capture="environment" type="file" name="image"></div>
+            <div style="margin-top:10px"><button class="btn" type="submit">Save record</button></div>
+          </form>
+        </div>
+
+        <div id="records" class="card" style="margin-top:12px">
+          <h3>My submitted records</h3>
+          <div id="recordsList">Loading...</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer card">
+      <strong>Developer:</strong> Your Name — developer@example.com
+    </div>
+  </main>
+
+<script src="/public/js/dashboard_farmer.js"></script>
+</body>
+</html>
